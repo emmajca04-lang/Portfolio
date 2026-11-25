@@ -45,7 +45,7 @@
 :root {
   --radius: 0.625rem;
   --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --foreground: #000;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
@@ -55,9 +55,9 @@
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --muted-foreground: #404040;
+  --accent: #a8c7e8;
+  --accent-foreground: #000;
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
@@ -112,10 +112,40 @@
 }
 
 @layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  button,
+  input,
+  select,
+  optgroup,
+  option,
+  textarea,
+  ::file-selector-button,
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: inherit;
+  }
+
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
   }
+}
+
+@utility accent-control {
+  @apply border-black/25 text-accent-foreground transition-colors hover:border-accent hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black;
+}
+
+@utility portfolio-section {
+  @apply border-t border-border focus:outline-none;
+}
+
+@utility portfolio-title {
+  @apply wrap-anywhere text-balance text-[clamp(2rem,5.5vw,4.75rem)] font-black leading-[1.04] tracking-tight;
 }

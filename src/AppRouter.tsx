@@ -1,36 +1,50 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-
-// Pages
+import { useLayoutEffect } from "react";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { Navbar } from "./components/custom/Navbar";
 import { Home } from "./pages/home/Home";
-import { About } from "./pages/about/About";
-import { Contact } from "./pages/contact/Contact";
-import {Works} from "./pages/home/works/Works";
-import {WorkDetail} from "./pages/home/works/WorkDetail";
+import { WorkDetail } from "./pages/home/works/WorkDetail";
 
-export const AppRouter = () => {
-  return (
-    <BrowserRouter>
-      <Routes>
+const ScrollToLocation = () => {
+  const location = useLocation();
 
-        {/* Home */}
-        <Route path="/" element={<Home />} />
+  useLayoutEffect(() => {
+    const section = location.pathname === "/"
+      ? document.getElementById(location.hash.slice(1))
+      : null;
 
-        {/* About */}
-        <Route path="/about" element={<About />} />
+    if (!section) {
+      window.scrollTo(0, 0);
+      return;
+    }
 
-        {/* Contact */}
-        <Route path="/contact" element={<Contact />} />
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "instant"
+      : "smooth";
 
-        {/* Works List */}
-        <Route path="/works" element={<Works />} />
+    section.focus({ preventScroll: true });
+    if (section.id === "inicio") {
+      window.scrollTo({ top: 0, behavior });
+    } else {
+      section.scrollIntoView({ behavior });
+    }
+  }, [location]);
 
-        {/* Work Detail */}
-        <Route path="/works/:id" element={<WorkDetail />} />
-
-        {/* Default Redirect */}
-        <Route path="*" element={<Navigate to="/" />} />
-
-      </Routes>
-    </BrowserRouter>
-  );
+  return null;
 };
+
+export const AppRouter = () => (
+  <BrowserRouter>
+    <Navbar />
+    <main>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<Navigate to="/#sobre-mi" replace />} />
+        <Route path="/contact" element={<Navigate to="/#contacto" replace />} />
+        <Route path="/works" element={<Navigate to="/#proyectos" replace />} />
+        <Route path="/works/:id" element={<WorkDetail />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </main>
+    <ScrollToLocation />
+  </BrowserRouter>
+);

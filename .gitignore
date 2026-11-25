@@ -11,6 +11,7 @@ node_modules
 dist
 dist-ssr
 *.local
+/public/documentos/rem.epub
 
 # Editor directories and files
 .vscode/*

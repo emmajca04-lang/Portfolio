@@ -1,126 +1,122 @@
-
-import { Navbar } from "@/components/custom/Navbar";
+import { BookOpen, CodeXml, LayoutTemplate } from "lucide-react";
 import portrait from "/imagenes/Profile.jpg";
 
 const education = [
-  { year: "2022-2026", title: "Universidad Politecnica de valencia", description: "Bellas Artes " },
-  { year: "2024-2025", title: "Hanyang University Korea", description: "Diseño de marca · diseño editorial" },
-  { year: "2020-2022", title: "Bachillerato laude", description: "Diseño gráfico · arte" },
+  { title: "Máster en UX/UI y Desarrollo Front-end", place: "ESAT", dates: "2026–2027, en curso" },
+  { title: "Grado en Bellas Artes", place: "UPV", dates: "2022–2026" },
+  { title: "Intercambio en Interactive Media Design", place: "Hanyang University ERICA, Corea del Sur", dates: "2024–2025" },
 ];
 
-const experiences = [
-  {title: "idiomas", description: "Inglés · español" },
-  {title: "inspiración", description: "Me interesa cómo las emociones y la narrativa pueden transformarse en experiencias visuales dentro de interfaces y publicaciones." },
-  {title: "enfoque actual", description: "Diseño editorial experimental, interfaces interactivas y exploración visual en proyectos híbridos (digital + físico)." },
+const toolGroups = [
+  {
+    title: "Diseño",
+    tools: [
+      { name: "Figma", logo: "/iconos/devicon/figma.svg" },
+      { name: "Adobe InDesign", logo: "/iconos/indesign.svg" },
+      { name: "Adobe Illustrator", logo: "/iconos/illustrator.svg" },
+      { name: "Adobe Photoshop", logo: "/iconos/photoshop.svg" },
+    ],
+  },
+  {
+    title: "Desarrollo",
+    tools: [
+      { name: "HTML", logo: "/iconos/devicon/html5.svg" },
+      { name: "CSS", logo: "/iconos/devicon/css3.svg" },
+      { name: "JavaScript", logo: "/iconos/devicon/javascript.svg" },
+      { name: "p5.js", logo: "/iconos/p5js.svg" },
+      { name: "Visual Studio Code", logo: "/iconos/vscode.svg", href: "https://code.visualstudio.com/" },
+      { name: "Unity", logo: "/iconos/devicon/unity.svg" },
+    ],
+  },
 ];
 
-const software = [
-  { name: "Figma", level: "Uso habitual" },
-  { name: "InDesign", level: "Uso habitual" },
-  { name: "Illustrator", level: "Base sólida" },
-  { name: "Unity", level: "En aprendizaje" },
-  { name: "VS Code", level: "Base sólida" },
-  { name: "Photoshop", level: "Base sólida" },
+const skills = [
+  { name: "Diseño editorial", icon: BookOpen },
+  { name: "Diseño de interfaces", icon: LayoutTemplate },
+  { name: "Desarrollo front-end", icon: CodeXml },
 ];
 
-const softSkills = [
-  "Tipografía",
-  "Dirección creativa",
-  "Maquetación",
-  "Narrativa visual",
-  "UI Design",
-  "Diseño de interacción",
-  "Sistemas de diseño",
-  "Prototipado en Figma",
-];
-
-export const About = () => {
-  return (
-    <div className="min-h-screen bg-white text-black font-sans">
-      <Navbar />
-      <main className="relative mx-auto w-full px-4 py-16 space-y-12 md:px-10 lg:px-20">
-        <div className="grid gap-10 lg:grid-cols-2">
-          <div className="space-y-6">
-            <div className="relative overflow-hidden rounded-[2.5rem] border-2 border-[#ff5fa2] bg-black">
-              <img src={portrait} alt="Retrato de Emma" className="h-80 w-full object-cover grayscale" />
-              <div className="absolute bottom-0 left-0 right-0 flex flex-col gap-2 linear-to-t from-black via-black/70 to-transparent p-6">
-                <h1 className="text-[clamp(1.55rem,9vw,3.2rem)] font-black uppercase tracking-[0.12em] text-[#ff5fa2] sm:tracking-[0.14em]">
-                  EMMA CISNEROS
-                </h1>
-                <p className="text-[0.55rem] uppercase tracking-[0.22em] text-white/70 sm:text-[0.65rem] sm:tracking-[0.22em]">
-                  Diseñadora web · Editorial · Marca
-                </p>
-                <div className="flex flex-wrap gap-2 text-[0.55rem] uppercase tracking-[0.18em] text-white/75 sm:tracking-[0.18em]">
-                </div>
-              </div>
-            </div>
-            <div className="rounded-[2.5rem] border-2 border-[#ff5fa2] bg-black p-6">
-              <h2 className="text-xs uppercase tracking-[0.22em] text-white/70 sm:tracking-[0.2em]">Sobre mí</h2>
-              <p className="mt-4 text-sm tracking-[0.05em] leading-relaxed text-white/80 md:text-[0.95rem]">
-                Soy Emma Cisneros, diseñadora enfocada en diseño editorial, web interactiva y arte digital. Me interesa crear experiencias visuales que combinen estética, narrativa y tecnología.
-              </p>
-              <p className="mt-4 text-sm tracking-[0.05em] leading-relaxed text-white/80 md:text-[0.95rem]">
-                Trabajo en la creación de interfaces limpias, publicaciones conceptuales y pequeños sistemas interactivos, buscando siempre una identidad visual coherente y bien estructurada.
-              </p>
-            </div>
+export const About = () => (
+  <section id="sobre-mi" tabIndex={-1} aria-labelledby="sobre-mi-titulo" className="portfolio-section px-4 py-14 sm:py-18 md:px-10 lg:px-20">
+    <div className="mx-auto max-w-7xl">
+      <h2 id="sobre-mi-titulo" className="text-3xl font-black tracking-tight sm:text-4xl">
+        Sobre mí
+      </h2>
+      <div className="mt-6 grid items-start gap-8 md:gap-12 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
+        <div>
+          <div className="max-w-[62ch] space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p>
+              Soy Emma, graduada en Bellas Artes por la Universitat Politècnica de València y estudiante del Máster en UX/UI y Desarrollo Front-end en ESAT. Me interesa combinar el diseño visual con la interacción, tanto en proyectos web como editoriales.
+            </p>
+            <p>
+              Durante mi intercambio en Hanyang University ERICA, en Corea del Sur, estudié Interactive Media Design. Ahora busco prácticas curriculares donde seguir desarrollando mis habilidades de diseño y programación y aportar mi sensibilidad visual a proyectos de equipo.
+            </p>
           </div>
 
-          <div className="rounded-[2.5rem] border-2 border-[#ff5fa2] bg-black p-6 space-y-6">
-            <section>
-              <h3 className="text-[0.7rem] uppercase tracking-[0.22em] text-white/70 sm:tracking-[0.22em]">Formación</h3>
-              <div className="mt-4 space-y-4">
-                {education.map((item) => (
-                  <div key={item.title} className="rounded-2xl border border-white/15 p-4">
-                    <span className="text-[0.6rem] uppercase tracking-[0.22em] text-white/50 sm:tracking-[0.22em]">{item.year}</span>
-                    <p className="mt-2 text-[0.82rem] font-semibold uppercase tracking-[0.14em] text-white sm:text-[0.9rem] sm:tracking-[0.16em]">{item.title}</p>
-                    <p className="text-xs tracking-[0.05em] leading-relaxed text-white/70">{item.description}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section>
-              <h3 className="text-[0.7rem] uppercase tracking-[0.22em] text-white/70 sm:tracking-[0.22em]">Habilidades personales</h3>
-              <div className="mt-4 flex flex-wrap gap-3">
-                {softSkills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="rounded-full border border-[#ff5fa2]/50 px-4 py-2 text-[0.6rem] uppercase tracking-[0.14em] text-white"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </section>
-          </div>
+          <h3 className="mt-8 text-xl font-bold tracking-tight">Formación</h3>
+          <ul className="mt-3 divide-y divide-border">
+            {education.map(({ title, place, dates }) => (
+              <li key={title} className="py-2.5">
+                <p className="font-semibold">{title}</p>
+                <p className="text-sm leading-relaxed text-muted-foreground">{place} · {dates}</p>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <section className="rounded-[2.5rem] border-2 border-[#ff5fa2] bg-black p-6">
-          <h3 className="text-[0.7rem] uppercase tracking-[0.22em] text-white/70 sm:tracking-[0.22em]">Habilidades e intereses</h3>
-          <div className="mt-4 grid gap-4 md:grid-cols-3">
-            {experiences.map((item) => (
-              <div key={item.title} className="rounded-2xl border border-white/15 p-4">
-                <p className="text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-white sm:text-[0.85rem] sm:tracking-[0.16em]">{item.title}</p>
-                <p className="mt-2 text-[0.82rem] tracking-[0.05em] leading-relaxed text-white/70">{item.description}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        <img
+          src={portrait}
+          alt="Retrato de Emma"
+          loading="lazy"
+          width="1200"
+          height="1194"
+          className="h-auto w-full max-w-md grayscale lg:max-w-none"
+        />
+      </div>
 
-        <section className="rounded-[2.5rem] border-2 border-[#ff5fa2] bg-black p-6">
-          <h3 className="text-[0.7rem] uppercase tracking-[0.22em] text-white/70 sm:tracking-[0.22em]">Herramientas de diseño</h3>
-          <div className="mt-5 grid grid-cols-2 gap-4 md:grid-cols-3">
-            {software.map((tool) => (
-              <div key={tool.name} className="rounded-2xl border border-white/15 p-4">
-                <p className="text-[0.74rem] font-semibold uppercase tracking-[0.12em] text-white sm:text-[0.8rem] sm:tracking-[0.14em]">{tool.name}</p>
-                <p className="mt-3 text-[0.72rem] tracking-[0.05em] text-white/65">{tool.level}</p>
-              </div>
-            ))}
+      <div className="mt-12 border-t border-border pt-8">
+        <h3 className="text-2xl font-bold tracking-tight">Herramientas y habilidades</h3>
+        <div className="mt-5 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+          {toolGroups.map(({ title, tools }) => (
+            <div key={title}>
+              <h4 className="font-semibold">{title}</h4>
+              <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+                {tools.map(({ name, logo, href }) => {
+                  const icon = logo && <img src={logo} alt="" width="18" height="18" className="size-[18px] object-contain" />;
+
+                  return (
+                    <li key={name} className="flex min-h-7 items-center gap-2.5">
+                      <span className="grid size-7 shrink-0 place-items-center">
+                        {href ? (
+                          <a
+                            href={href}
+                            aria-label={`Sitio oficial de ${name}`}
+                            className="grid size-full place-items-center rounded-sm focus-visible:outline-2 focus-visible:outline-black"
+                          >
+                            {icon}
+                          </a>
+                        ) : icon}
+                      </span>
+                      {name}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+          <div>
+            <h4 className="font-semibold">Habilidades</h4>
+            <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+              {skills.map(({ name, icon: Icon }) => (
+                <li key={name} className="flex min-h-6 items-center gap-2.5">
+                  <Icon aria-hidden="true" className="size-[18px] shrink-0" />
+                  {name}
+                </li>
+              ))}
+            </ul>
           </div>
-          <p className="mt-10 text-sm tracking-[0.05em] leading-relaxed text-white/70 md:max-w-3xl">
-            Disponible para proyectos y colaboraciones en diseño editorial e interfaces digitales.
-          </p>
-        </section>
-      </main>
+        </div>
+      </div>
     </div>
-  );
-};
+  </section>
+);

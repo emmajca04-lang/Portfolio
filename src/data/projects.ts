@@ -3,6 +3,7 @@ export interface CaseStudyPanel {
   title: string;
   description: string;
   image: string;
+  imageAlt?: string;
   tag?: string;
 }
 
@@ -11,22 +12,150 @@ export interface ProjectDetail {
   items: string[];
 }
 
+export interface CaseStudySection {
+  title: string;
+  description?: string;
+  panels?: number[];
+  layout?: "split";
+}
+
 export interface Project {
   id: string;
   title: string;
   slug: string;
-  year: string;
+  year?: string;
   shortDescription: string;
   description: string;
   cover: string;
+  coverAlt?: string;
   tags: string[];
   category: "digital" | "editorial";
+  type?: string;
+  tools?: string[];
   mockupImage?: string;
+  heroPanel?: number;
+  projectUrl?: string;
+  epubUrl?: string;
   details: ProjectDetail[];
   caseStudyPanels?: CaseStudyPanel[];
+  caseStudySections?: CaseStudySection[];
 }
 
+const sentiresImages = "/imagenes/archivo-de-los-sentires";
+const remImages = "/imagenes/rem";
+
 export const projects: Project[] = [
+  {
+    id: "archivo-de-los-sentires",
+    slug: "archivo-de-los-sentires",
+    title: "Archivo de los Sentires",
+    year: "2026",
+    shortDescription: "Un archivo emocional en pixel art que se recorre a través de tres habitaciones y un poema final.",
+    description:
+      "Archivo de los Sentires es mi Trabajo de Fin de Grado en Bellas Artes. Es una obra web interactiva inspirada en los videojuegos narrativos y el pixel art. Desde una sala central, puedes recorrer tres registros emocionales a tu ritmo y descubrir escenas ilustradas, diálogos y pequeñas interacciones. Una habitación oculta cierra el recorrido con un poema.",
+    cover: `${sentiresImages}/LakeFinal.jpeg`,
+    coverAlt: "Escena ilustrada del lago",
+    tags: ["TFG", "Pixel art", "Narrativa interactiva"],
+    category: "digital",
+    type: "Obra web interactiva · Trabajo de Fin de Grado",
+    tools: ["Figma", "HTML", "CSS", "JavaScript", "p5.js"],
+    heroPanel: 3,
+    projectUrl: "https://emmajca04-lang.github.io/archivo-de-los-sentires/",
+    details: [
+      { label: "Objetivo", items: ["Representar estados emocionales como espacios que se pueden explorar."] },
+      {
+        label: "Diseño y desarrollo",
+        items: ["Creé el concepto, los escenarios, la interfaz y las interacciones. Diseñé el prototipo en Figma y desarrollé la web con HTML, CSS y JavaScript (p5.js)"],
+      },
+      { label: "Herramientas", items: ["Figma, HTML, CSS, JavaScript y p5.js."] },
+      { label: "Resultado", items: ["Una experiencia web con tres registros y una sala final que se desbloquea durante el recorrido."] },
+    ],
+    caseStudyPanels: [
+      {
+        id: 1,
+        title: "Portada",
+        description: "Pantalla de entrada al archivo.",
+        image: `${sentiresImages}/CoverFinal.jpeg`,
+        imageAlt: "Logotipo de Archivo de los Sentires en la pantalla de entrada",
+      },
+      {
+        id: 2,
+        title: "Sala de acceso",
+        description: "Las puertas dan acceso a los registros.",
+        image: `${sentiresImages}/HubFinal.jpeg`,
+        imageAlt: "Cuatro puertas en la sala de acceso al archivo",
+      },
+      {
+        id: 3,
+        title: "El lago",
+        description: "El primer registro explora la calma y la introspección.",
+        image: `${sentiresImages}/LakeFinal.jpeg`,
+        imageAlt: "Escena ilustrada del lago",
+      },
+      {
+        id: 4,
+        title: "La flor",
+        description: "Interacción con los pétalos en el registro del lago.",
+        image: `${sentiresImages}/FloweFinal.jpeg`,
+        imageAlt: "Flor con pétalos interactivos",
+      },
+      {
+        id: 5,
+        title: "La cafetería",
+        description: "El segundo registro evoca la nostalgia y el agotamiento.",
+        image: `${sentiresImages}/DinerFinal.jpeg`,
+        imageAlt: "Interior de una cafetería con lluvia tras los cristales",
+      },
+      {
+        id: 6,
+        title: "Preparar café",
+        description: "Minijuego para servir café y añadir azúcar.",
+        image: `${sentiresImages}/CoffeeFinal.jpeg`,
+        imageAlt: "Taza, cafetera y azúcar en el minijuego del café",
+      },
+      {
+        id: 7,
+        title: "Las vallas",
+        description: "El tercer registro explora la saturación visual.",
+        image: `${sentiresImages}/BillboardsFinal.jpeg`,
+        imageAlt: "Vallas publicitarias bajo un cielo estrellado",
+      },
+      {
+        id: 8,
+        title: "El televisor",
+        description: "Interacción con el televisor del tercer registro.",
+        image: `${sentiresImages}/TvFinal.jpeg`,
+        imageAlt: "Televisor antiguo en la interfaz del tercer registro",
+      },
+      {
+        id: 9,
+        title: "El poema",
+        description: "Texto que cierra el recorrido por el archivo.",
+        image: `${sentiresImages}/PoemFinal.jpeg`,
+        imageAlt: "Poema en la pantalla final del archivo",
+      },
+    ],
+    caseStudySections: [
+      {
+        title: "Entrada al archivo",
+        description: "Desde la sala central, las puertas dan acceso a tres registros emocionales ilustrados en pixel art.",
+        panels: [1, 2],
+      },
+      {
+        title: "Calma e introspección",
+        description: "En el registro del lago se puede interactuar con los pétalos de una flor.",
+        panels: [4],
+        layout: "split",
+      },
+      { title: "Nostalgia y agotamiento", panels: [5, 6] },
+      { title: "Saturación visual", panels: [7, 8] },
+      {
+        title: "La sala final",
+        description: "Una habitación oculta cierra el recorrido con un poema.",
+        panels: [9],
+      },
+    ],
+  },
   {
     id: "simpsons-quote-app",
     title: "App de frases de Los Simpson",
@@ -291,6 +420,79 @@ export const projects: Project[] = [
         description: "Combinación de fotografía macro y versos intervenidos.",
         image: "/imagenes/flowers/Flower3.png",
         tag: "Poesía",
+      },
+    ],
+  },
+  {
+    id: "rem",
+    title: "REM · Diseño editorial e interactivo",
+    slug: "rem",
+    shortDescription: "Proyecto sobre los sueños que reúne un libro experimental, una edición en EPUB y una experiencia de realidad aumentada.",
+    description:
+      "REM explora el mundo de los sueños a través de un libro físico, una publicación en EPUB y una experiencia de realidad aumentada desarrollada con Unity y Vuforia. El libro combina tipografía, imágenes, transparencias, capas de color y páginas recortadas para convertir la lectura en una experiencia visual y material",
+    cover: `${remImages}/image00024.jpeg`,
+    coverAlt: "Doble página de Terrores Nocturnos con una lámina translúcida",
+    tags: ["Diseño editorial", "EPUB", "Realidad aumentada"],
+    category: "editorial",
+    type: "Proyecto editorial e interactivo",
+    tools: ["Unity", "Vuforia"],
+    heroPanel: 2,
+    epubUrl: "/documentos/rem.epub",
+    details: [
+      { label: "Libro físico", items: ["Publicación experimental sobre el mundo de los sueños."] },
+      { label: "Recursos visuales", items: ["Tipografía, imágenes, transparencias, capas de color y páginas recortadas."] },
+      { label: "Publicación digital", items: ["Edición en formato EPUB."] },
+      { label: "Realidad aumentada", items: ["Experiencia desarrollada con Unity y Vuforia."] },
+    ],
+    caseStudyPanels: [
+      {
+        id: 1,
+        title: "Libro y estuche",
+        description: "El estuche con forma de almohada se creó para el libro y remite al tema de los sueños.",
+        image: `${remImages}/fotolibro05.png`,
+        imageAlt: "Libro negro con una estrella blanca junto a su estuche con forma de almohada",
+      },
+      {
+        id: 2,
+        title: "Terrores Nocturnos",
+        description: "Una lámina translúcida deja ver las imágenes de la doble página.",
+        image: `${remImages}/image00024.jpeg`,
+        imageAlt: "Una mano levanta la lámina de Terrores Nocturnos",
+      },
+      {
+        id: 3,
+        title: "Página roja recortada",
+        description: "Los recortes dejan entrever la página inferior.",
+        image: `${remImages}/image00014.jpeg`,
+        imageAlt: "Trama roja troquelada sobre una página ilustrada",
+      },
+      {
+        id: 4,
+        title: "Lámina roja intercalada",
+        description: "La lámina roja transparente está intercalada entre las páginas. No lleva impresión y modifica el color de lo que se ve debajo.",
+        image: `${remImages}/image00016.jpeg`,
+        imageAlt: "Lámina roja transparente sin impresión sobre una página del libro",
+      },
+      {
+        id: 5,
+        title: "Cita reflejada",
+        description: "El reflejo de la cita procede del papel de efecto espejo de la página contigua.",
+        image: `${remImages}/image00017.jpeg`,
+        imageAlt: "Cita reflejada en el papel de efecto espejo de la página contigua",
+      },
+    ],
+    caseStudySections: [
+      {
+        title: "El libro físico",
+        description: "La publicación experimental combina tipografía, imágenes, transparencias y páginas recortadas para explorar el mundo de los sueños.",
+        panels: [1],
+        layout: "split",
+      },
+      { title: "Recortes y transparencias", panels: [3, 4] },
+      { title: "Papel de efecto espejo", panels: [5], layout: "split" },
+      {
+        title: "EPUB y realidad aumentada",
+        description: "El proyecto se completa con una edición digital en EPUB y una experiencia de realidad aumentada desarrollada con Unity y Vuforia.",
       },
     ],
   },
