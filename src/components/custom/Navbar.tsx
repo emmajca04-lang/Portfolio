@@ -14,7 +14,7 @@ export const Navbar = () => {
     "accent-control inline-flex min-h-11 items-center rounded-full border px-2.5 text-[0.625rem] uppercase tracking-[0.12em] aria-[current=location]:border-accent aria-[current=location]:bg-accent sm:px-4 sm:tracking-[0.18em]";
 
   return (
-    <header className="w-full border-b border-black/10 bg-white text-black">
+    <header id="site-header" className="sticky top-0 z-40 w-full border-b border-black/10 bg-white text-black">
       <div className="flex w-full flex-col gap-3 px-4 py-5 sm:px-6 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-3 text-[0.58rem] uppercase tracking-[0.2em] sm:text-[0.65rem] sm:tracking-[0.2em]">
           <span className="rounded-full bg-linear-[135deg,var(--accent)_60%,transparent_60%] p-0.5">

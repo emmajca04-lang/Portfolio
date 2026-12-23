@@ -25,7 +25,11 @@ const ScrollToLocation = () => {
     if (section.id === "inicio") {
       window.scrollTo({ top: 0, behavior });
     } else {
-      section.scrollIntoView({ behavior });
+      const headerHeight = document.getElementById("site-header")?.offsetHeight ?? 0;
+      window.scrollTo({
+        top: window.scrollY + section.getBoundingClientRect().top - headerHeight,
+        behavior,
+      });
     }
   }, [location]);
 
